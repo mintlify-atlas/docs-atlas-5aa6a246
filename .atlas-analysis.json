@@ -1,0 +1,83 @@
+{
+  "projectType": "saas",
+  "projectName": "Slatedex",
+  "projectDescription": "A full-stack Pokémon team builder that lets you plan, analyze, and battle-test your team for any Pokémon game from Generation 1 through 9.",
+  "theme": "almond",
+  "primaryColor": "#040404",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "creating-an-account"
+            ]
+          },
+          {
+            "group": "Building Your Team",
+            "pages": [
+              "team-builder/selecting-a-game",
+              "team-builder/adding-pokemon",
+              "team-builder/managing-your-roster",
+              "team-builder/saved-teams"
+            ]
+          },
+          {
+            "group": "Analysis Tools",
+            "pages": [
+              "analysis/type-coverage",
+              "analysis/battle-planner",
+              "analysis/ai-coach"
+            ]
+          },
+          {
+            "group": "Your Profile",
+            "pages": [
+              "profile/account-settings",
+              "profile/public-profile",
+              "profile/team-sharing"
+            ]
+          },
+          {
+            "group": "Self-Hosting",
+            "pages": [
+              "self-hosting/architecture",
+              "self-hosting/deployment",
+              "self-hosting/configuration"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Pokemon team builder supporting Generations 1–9 and all mainline games",
+    "Defensive and offensive type coverage analysis with per-type weakness/resistance breakdown",
+    "Battle Planner with matchup matrix, opponent presets (gym leaders, Elite Four, Champion), and recommended assignments",
+    "AI Coach for team chat and deep analysis powered by per-team conversation history",
+    "Version exclusives and regional/national dex filtering per game version",
+    "Saved teams with cloud sync, drag-and-drop reordering, and undo support",
+    "Public user profiles with shareable teams and favorite Pokémon",
+    "Command palette for fast navigation and actions",
+    "Type chart and weakness checker standalone tools"
+  ],
+  "publicApiSurface": [
+    "GET /api/teams — list authenticated user's saved teams",
+    "GET /api/teams/:id — fetch a single team",
+    "POST /api/teams — create a new team",
+    "PUT /api/teams/:id — update an existing team",
+    "DELETE /api/teams/:id — delete a team",
+    "GET /api/pokemon — Pokémon data endpoints (via pokemon-data.ts)",
+    "POST /api/ai — AI coach chat/analysis endpoints",
+    "GET /api/battle — Battle Planner matchup endpoints",
+    "GET /api/profiles/:username — public profile lookup",
+    "getTeamDefensiveCoverage(team, generation?) — type coverage utility",
+    "getTeamOffensiveCoverage(team, generation?) — offensive STAB coverage utility"
+  ]
+}

@@ -1,0 +1,173 @@
+---
+title: "Slatedex environment variable configuration reference"
+description: "Reference for every environment variable you need to set to run the Slatedex backend API, PokeProxy cache service, and React frontend."
+---
+
+Each Slatedex service is configured entirely through environment variables. This page lists every variable an operator needs to set, along with its type, whether it is required, and its default value where applicable.
+
+## Backend API
+
+Set these variables in `backend/.env` for local development, or in your host's environment variable settings for production.
+
+### Database
+
+<ParamField path="DATABASE_URL" type="string" required>
+  Prisma connection URL for PostgreSQL. Use a standard `postgresql://` or `postgres://` connection string when running on Bun (e.g. Railway). Use a Prisma Accelerate URL (`prisma+postgres://...`) when deploying to Cloudflare Workers, which cannot hold a direct TCP connection.
+</ParamField>
+
+<ParamField path="DIRECT_URL" type="string">
+  Direct PostgreSQL URL used for running migrations (`prisma migrate deploy`) and for read-after-write consistency in non-production environments. If omitted, migrations fall back to `DATABASE_URL`. Recommended when `DATABASE_URL` is a Prisma Accelerate URL.
+</ParamField>
+
+<ParamField path="PRISMA_RUNTIME_CONNECTION" type="string">
+  Force the Prisma runtime mode. Accepted values: `accelerate` or `direct`. When omitted, the backend infers the mode from the `DATABASE_URL` scheme — Accelerate URLs default to `accelerate`; all others default to `direct`.
+</ParamField>
+
+### Authentication
+
+<ParamField path="BETTER_AUTH_SECRET" type="string" required>
+  Session signing secret for [Better Auth](https://better-auth.com). Must be at least 32 characters in production. Generate one with `openssl rand -base64 32`.
+</ParamField>
+
+<ParamField path="BETTER_AUTH_URL" type="string" required>
+  Public base URL of the backend API (e.g. `https://api.example.com`). Used by Better Auth for callback URLs and CSRF validation.
+</ParamField>
+
+<ParamField path="FRONTEND_URL" type="string" required>
+  Comma-separated list of allowed frontend origins (e.g. `https://app.example.com` or `http://localhost:3000,https://app.example.com`). Used for CORS and Better Auth trusted origins.
+</ParamField>
+
+### AI Coach
+
+<ParamField path="OPENAI_API_KEY" type="string">
+  OpenAI API key for AI Coach chat and analysis completions. Required in production when `ENABLE_AI_COACH` is `true` (the default).
+</ParamField>
+
+<ParamField path="ENABLE_AI_COACH" type="boolean">
+  Set to `false` to disable all `/api/ai` endpoints. Defaults to `true`.
+</ParamField>
+
+<ParamField path="OPENAI_MODEL" type="string">
+  Global fallback model for AI requests. Defaults to `gpt-4o-mini`.
+</ParamField>
+
+<ParamField path="OPENAI_MODEL_CHAT" type="string">
+  Model used for AI Coach chat requests. Defaults to `gpt-4o-mini`, or `OPENAI_MODEL` if that is set.
+</ParamField>
+
+<ParamField path="OPENAI_MODEL_ANALYZE" type="string">
+  Model used for team analysis requests. Defaults to `gpt-4.1-mini`, or `OPENAI_MODEL` if that is set.
+</ParamField>
+
+<ParamField path="AI_REQUEST_TIMEOUT_MS" type="number">
+  Timeout per AI API request in milliseconds. Defaults to `30000`.
+</ParamField>
+
+<ParamField path="AI_MAX_OUTPUT_TOKENS" type="number">
+  Global fallback maximum completion tokens. Defaults to `700`.
+</ParamField>
+
+<ParamField path="AI_MAX_OUTPUT_TOKENS_CHAT" type="number">
+  Maximum completion tokens for chat requests. Defaults to `420`, or `AI_MAX_OUTPUT_TOKENS` if that is set.
+</ParamField>
+
+<ParamField path="AI_MAX_OUTPUT_TOKENS_ANALYZE" type="number">
+  Maximum completion tokens for analysis requests. Defaults to `560`, or `AI_MAX_OUTPUT_TOKENS` if that is set.
+</ParamField>
+
+### PokeProxy
+
+<ParamField path="POKEPROXY_URL" type="string">
+  Internal base URL for the PokeProxy service. Defaults to `http://localhost:8080`. Update this to match wherever you deploy PokeProxy.
+</ParamField>
+
+### Server
+
+<ParamField path="PORT" type="number">
+  Port the Bun HTTP server listens on. Defaults to `3001`. Railway injects this automatically.
+</ParamField>
+
+### Analytics (optional)
+
+<ParamField path="POSTHOG_API_KEY" type="string">
+  PostHog project API key. Leave unset to disable analytics.
+</ParamField>
+
+<ParamField path="POSTHOG_HOST" type="string">
+  PostHog ingest host. Defaults to `https://us.i.posthog.com`.
+</ParamField>
+
+---
+
+## PokeProxy
+
+Set these variables in `pokeproxy/.env` or in your container / host environment.
+
+<ParamField path="REDIS_URL" type="string" required>
+  Redis connection URL. Accepts any format supported by `go-redis`, e.g. `redis://localhost:6379` or `rediss://user:password@host:6380`. PokeProxy will fail to start if this is invalid or unreachable.
+</ParamField>
+
+<ParamField path="PORT" type="number">
+  Port the PokeProxy HTTP server listens on. Defaults to `8080`.
+</ParamField>
+
+<ParamField path="ALLOWED_ORIGIN" type="string">
+  Comma-separated list of origins allowed to make CORS requests to PokeProxy directly. Only needed if the frontend or other clients call PokeProxy directly; in a standard deployment the backend is the only caller.
+</ParamField>
+
+---
+
+## Frontend
+
+Set these variables in `frontend/.env` for local development, or in the Vercel (or other host's) environment variable settings for production.
+
+<ParamField path="NEXT_PUBLIC_API_URL" type="string" required>
+  Full URL of the backend API, scheme and host only — no trailing slash and no `/api` suffix (e.g. `https://api.example.com` or `http://localhost:3001`). The frontend appends `/api/...` paths automatically.
+</ParamField>
+
+<ParamField path="NEXT_PUBLIC_SITE_URL" type="string">
+  Public URL of the frontend application (e.g. `https://app.example.com`). Used for constructing absolute URLs in shareable links and OAuth callbacks.
+</ParamField>
+
+---
+
+## Local development example
+
+A minimal `.env` setup for running all three services locally:
+
+**`backend/.env`**
+
+```bash
+DATABASE_URL=postgresql://slatedex:secret@localhost:5432/slatedex
+FRONTEND_URL=http://localhost:3000
+BETTER_AUTH_URL=http://localhost:3001
+BETTER_AUTH_SECRET=a-local-dev-secret-that-is-32-chars-long!!
+POKEPROXY_URL=http://localhost:8080
+OPENAI_API_KEY=sk-...
+```
+
+**`pokeproxy/.env`**
+
+```bash
+REDIS_URL=redis://localhost:6379
+```
+
+**`frontend/.env`**
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:3001
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+<Note>
+  In production, always set `BETTER_AUTH_SECRET` to a cryptographically random string of at least 32 characters. Never reuse a development secret in production.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Architecture overview" icon="diagram-project" href="/self-hosting/architecture">
+    Understand how the services connect and what each one does.
+  </Card>
+  <Card title="Deployment guide" icon="rocket" href="/self-hosting/deployment">
+    Step-by-step instructions for local dev and production.
+  </Card>
+</CardGroup>

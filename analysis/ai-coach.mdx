@@ -1,0 +1,95 @@
+---
+title: "Get personalized team advice from the Slatedex AI Coach"
+description: "Chat with an AI that knows your current team, selected game, and type coverage — or request a structured team analysis with a letter-grade breakdown."
+---
+
+The AI Coach is a context-aware assistant built into the team builder. It knows your current roster, the game and version you've selected, your active type filters, and your story checkpoint. Instead of giving generic Pokémon advice, it reasons about your specific team configuration and answers questions accordingly.
+
+<Note>
+The AI Coach requires a signed-in Slatedex account. You must have at least one Pokémon on your team before sending a message or requesting an analysis.
+</Note>
+
+## Two modes
+
+The AI Coach operates in two distinct modes, both accessible from the same panel.
+
+### Chat
+
+Chat is an open-ended conversation with the coach. You can ask anything about your team — weaknesses, coverage holes, suggested swaps, speed tier questions, or how to approach a specific boss. The conversation is persisted per team, so closing and reopening the panel or navigating away does not lose your history. When you return to a saved team, the full conversation thread is restored exactly where you left it.
+
+Chat messages count against your monthly **chat quota** (see Usage limits below).
+
+### Analyze
+
+Analyze runs a structured evaluation of your team as a whole. The response always includes a **Team Grade** (A through D, with confidence rating) and a **Quick Read** covering speed curve, type overlap, and hazard posture — followed by detailed commentary on strengths, weaknesses, and suggested improvements.
+
+Because an analysis is more computationally intensive, it counts against a separate monthly **analyze quota**. The Analyze button requires a full six-member party before it becomes active.
+
+<Info>
+You can also trigger an analysis by typing `/analyze` in the chat input, or by using the quick command chips that appear above the input field when your team is full.
+</Info>
+
+## Context the AI coach has
+
+Every request — chat or analyze — sends the following context to the AI:
+
+- Your current team (types, base stats, evolution stage)
+- The selected generation and game version
+- Your dex mode (national vs. regional) and version filter state
+- Active type filters
+- Your story checkpoint, if set (boss name, gym order or stage, catchable Pokémon pool at that point)
+
+This means the coach won't suggest a Fairy-type Pokémon when you're playing a Gen 1 game, and it won't recommend a Pokémon you can't catch until after the Elite Four if you've set a checkpoint.
+
+## Usage limits
+
+Usage is tracked per calendar month and resets on a rolling basis.
+
+| Plan | Chat limit | Analyze limit |
+|------|-----------|---------------|
+| Free | 50 / month | 50 / month |
+| Pro | Higher or unlimited | Higher or unlimited |
+
+The panel displays your remaining quota whenever it is fetched. If you hit a limit mid-conversation, the coach shows an error with the reset date. Analyze usage is tracked separately from chat usage, so exhausting one does not affect the other.
+
+## Conversation history
+
+Each saved team has its own conversation thread. Up to 50 messages are retained per team (the oldest messages are pruned automatically when the limit is reached). The most recent 20 messages are included as context when you send a new message, so the coach retains memory of what you've already discussed in the same session.
+
+To start fresh, create or switch to a different saved team.
+
+<Tip>
+**Example questions to get the most from the AI Coach:**
+
+- "What type is my team weakest to right now?"
+- "Suggest a replacement for my Fire-type slot that works within the Kanto regional dex."
+- "How should I approach the next gym given my current party?"
+- "Which of my Pokémon has the best matchup against Cynthia's Garchomp?"
+- "My team has no answer for Ground-type moves — what's my best option in this game?"
+- "Rate my team's speed tier — am I fast enough to outrun most threats in Gen 4?"
+</Tip>
+
+## Slash commands
+
+Type `/` in the chat input to open the command menu. Available commands include:
+
+| Command | What it does |
+|---------|-------------|
+| `/analyze` | Runs a full structured team analysis |
+| `/swap` | Asks for legal swap suggestions based on current filters |
+| `/threats` | Scans the biggest matchup threats to your team |
+| `/boss` | Plans your gameplan for the next major boss fight |
+| `/coverage` | Grades defensive and offensive coverage and suggests one improvement |
+| `/speed` | Audits your speed control and tempo plan |
+| `/lead` | Recommends your best default lead and first pivot line |
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Type Coverage" href="/analysis/type-coverage" icon="shield-half">
+    Review your team's type spread before asking the coach for suggestions.
+  </Card>
+  <Card title="Battle Planner" href="/analysis/battle-planner" icon="swords">
+    Model a specific boss encounter with scored matchup predictions and optimal assignments.
+  </Card>
+</CardGroup>

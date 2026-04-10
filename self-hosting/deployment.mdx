@@ -1,0 +1,231 @@
+---
+title: "Deploy Slatedex on your own infrastructure or cloud"
+description: "Deploy all three Slatedex services — frontend, backend API, and PokeProxy — on your own infrastructure for local development or production."
+---
+
+This guide walks you through deploying all three Slatedex services: the React frontend, the Hono backend API, and the PokeProxy caching service. You can run everything locally for development or deploy each service to a production host.
+
+<Note>
+  Before you start, make sure you have [Bun](https://bun.sh) installed for the frontend and backend, and [Go 1.26+](https://go.dev/dl/) for PokeProxy. You also need a running PostgreSQL database and a Redis instance.
+</Note>
+
+## Local development
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/andrew-vasquez/slatedex.git
+    cd slatedex
+    ```
+  </Step>
+
+  <Step title="Set up PostgreSQL">
+    Create a PostgreSQL database and note the connection URL. It will look like:
+
+    ```
+    postgresql://USER:PASSWORD@HOST:5432/DATABASE
+    ```
+
+    You can run Postgres locally with Docker if you don't have an existing instance:
+
+    ```bash
+    docker run -d \
+      --name slatedex-postgres \
+      -e POSTGRES_USER=slatedex \
+      -e POSTGRES_PASSWORD=secret \
+      -e POSTGRES_DB=slatedex \
+      -p 5432:5432 \
+      postgres:16-alpine
+    ```
+  </Step>
+
+  <Step title="Set up Redis">
+    PokeProxy requires Redis for its cache layer. Run a local Redis instance:
+
+    ```bash
+    docker run -d \
+      --name slatedex-redis \
+      -p 6379:6379 \
+      redis:7-alpine
+    ```
+  </Step>
+
+  <Step title="Configure environment variables">
+    Create `.env` files for the backend and PokeProxy. See the [configuration reference](/self-hosting/configuration) for all available variables.
+
+    **`backend/.env`**
+
+    ```bash
+    DATABASE_URL=postgresql://slatedex:secret@localhost:5432/slatedex
+    FRONTEND_URL=http://localhost:3000
+    BETTER_AUTH_URL=http://localhost:3001
+    BETTER_AUTH_SECRET=replace-with-a-secret-at-least-32-chars-long
+    POKEPROXY_URL=http://localhost:8080
+    OPENAI_API_KEY=sk-...
+    ```
+
+    **`pokeproxy/.env`**
+
+    ```bash
+    REDIS_URL=redis://localhost:6379
+    ```
+  </Step>
+
+  <Step title="Run database migrations">
+    Apply the Prisma migrations to your PostgreSQL database:
+
+    ```bash
+    cd backend && bunx prisma migrate deploy
+    ```
+  </Step>
+
+  <Step title="Start PokeProxy">
+    ```bash
+    cd pokeproxy && go run .
+    ```
+
+    PokeProxy listens on port `8080` by default. On startup it warms the Redis cache with all Pokémon type data and a set of popular Pokémon.
+  </Step>
+
+  <Step title="Start the backend API">
+    ```bash
+    cd backend && bun run dev
+    ```
+
+    The API listens on port `3001` by default. Use `bun run dev:hot` for hot reloading during development.
+  </Step>
+
+  <Step title="Start the frontend">
+    Create `frontend/.env`:
+
+    ```bash
+    NEXT_PUBLIC_API_URL=http://localhost:3001
+    NEXT_PUBLIC_SITE_URL=http://localhost:3000
+    ```
+
+    Then start the dev server:
+
+    ```bash
+    cd frontend && bun run dev
+    ```
+
+    Open [http://localhost:3000](http://localhost:3000) in your browser.
+  </Step>
+</Steps>
+
+## Production deployment
+
+### Backend: Railway (recommended)
+
+Railway is the recommended host for the backend because the app runs as a long-lived Bun HTTP server, binds to the `PORT` environment variable that Railway injects automatically, and works cleanly with a Railway-provisioned PostgreSQL database.
+
+<Steps>
+  <Step title="Create a Railway service">
+    Set `backend/` as the root directory of the Railway service.
+  </Step>
+
+  <Step title="Attach a PostgreSQL database">
+    Add a PostgreSQL plugin to your Railway project. Railway will expose a `DATABASE_URL` you can reference in your service's environment variables.
+  </Step>
+
+  <Step title="Set environment variables">
+    Add all required backend environment variables in the Railway service settings. See [configuration reference](/self-hosting/configuration) for the full list.
+  </Step>
+
+  <Step title="Set build and start commands">
+    Override the Railway defaults with:
+
+    | Setting | Value |
+    |---|---|
+    | Build command | `bun run build` |
+    | Start command | `bun run start` |
+    | Pre-deploy command | `bun run migrate:deploy` |
+    | Builder | Railpack |
+
+    The pre-deploy command runs `bunx prisma migrate deploy` before each new version goes live.
+  </Step>
+
+  <Step title="Configure health checks">
+    Set the health-check path to `/healthz` in the Railway service settings.
+  </Step>
+</Steps>
+
+### Backend: Cloudflare Workers
+
+The backend also runs on Cloudflare Workers via Wrangler. On Workers, the backend cannot hold a direct TCP database connection, so you must use a [Prisma Accelerate](https://www.prisma.io/accelerate) URL for `DATABASE_URL`.
+
+<CodeGroup>
+
+```bash Development (Workers)
+cd backend && bun run worker:dev
+```
+
+```bash Production deploy (Workers)
+cd backend && bun run worker:deploy
+```
+
+</CodeGroup>
+
+<Warning>
+  When deploying to Cloudflare Workers, `DATABASE_URL` must be a Prisma Accelerate connection URL (`prisma+postgres://...`), not a direct PostgreSQL URL. Direct TCP connections are not supported in the Workers runtime.
+</Warning>
+
+### Frontend: Vercel
+
+The `frontend/vercel.json` file is already configured for Vercel. Import the `frontend/` directory as a Vercel project and set the following environment variables in the Vercel dashboard:
+
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Your backend URL (no trailing slash, no `/api` suffix) |
+| `NEXT_PUBLIC_SITE_URL` | Your frontend URL |
+
+Vercel uses Bun as the package manager (`bun install`) and runs `bun run build` automatically. The build output is written to `dist/client/`.
+
+### Frontend: static host (Nginx, S3, etc.)
+
+Build the frontend and serve the output directory from any static host:
+
+```bash
+cd frontend && bun run build
+```
+
+The compiled assets are written to `dist/client/`. Configure your host to serve `index.html` for all routes (client-side routing requires this).
+
+### PokeProxy: Docker
+
+A `Dockerfile` is included in `pokeproxy/`:
+
+```bash
+cd pokeproxy
+docker build -t pokeproxy .
+docker run -d \
+  -e REDIS_URL=redis://your-redis-host:6379 \
+  -e PORT=8080 \
+  -p 8080:8080 \
+  pokeproxy
+```
+
+<Tip>
+  Point your backend's `POKEPROXY_URL` at the Docker container's address after it starts.
+</Tip>
+
+## Health checks
+
+Each service exposes a health or readiness endpoint:
+
+| Service | Endpoint | Returns |
+|---|---|---|
+| Backend API | `GET /healthz` | `{"ok": true}` |
+| PokeProxy | `GET /health` | `200 OK` |
+| PokeProxy | `GET /readyz` | Redis + PokeAPI connectivity status |
+
+Use `GET /readyz` on PokeProxy to confirm that both Redis and the PokeAPI upstream are reachable before sending traffic.
+
+<CardGroup cols={2}>
+  <Card title="Architecture overview" icon="diagram-project" href="/self-hosting/architecture">
+    Understand how the three services connect before you deploy.
+  </Card>
+  <Card title="Configuration reference" icon="sliders" href="/self-hosting/configuration">
+    Full list of environment variables for every service.
+  </Card>
+</CardGroup>

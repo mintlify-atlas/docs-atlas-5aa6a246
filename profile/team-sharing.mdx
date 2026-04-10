@@ -1,0 +1,84 @@
+---
+title: "Share Pokémon teams using a shareable link in Slatedex"
+description: "Generate a shareable URL for any team you've built in Slatedex. No account is needed to view it, and the full roster loads instantly from the link."
+---
+
+Slatedex lets you share any team you've built as a URL. The entire team — every Pokémon, the generation, the game, and optional context like a Battle Planner checkpoint — is encoded directly into the link. No account is required to open a shared link.
+
+## How team sharing works
+
+When you share a team, Slatedex encodes the team payload as a Base64-URL token and appends it to the team builder URL as a `?team=` query parameter:
+
+```
+https://slatedex.app/play?team=<encoded-token>
+```
+
+The token contains:
+
+| Field | Description |
+|---|---|
+| `generation` | The Pokémon generation number (1–9) |
+| `gameId` | The specific game ID within that generation |
+| `team` | Up to 6 Pokémon slot entries (by Pokédex ID) |
+| `selectedVersionId` | The version variant selected, if any |
+| `dexMode` | `national` or `regional`, if set |
+| `checkpointBossName` | Battle Planner boss name, if a checkpoint was active |
+| `checkpointStage` | `gym`, `elite4`, or `champion`, if applicable |
+
+Anyone who opens the link sees the team loaded into the builder in read-only view. They can inspect type coverage and matchups without needing a Slatedex account.
+
+<Note>
+  Shared team links are view-only for people without an account. To edit the team or save it, a visitor must sign in and save a copy to their own account.
+</Note>
+
+## Generating a share link
+
+<Steps>
+  <Step title="Build or open a team">
+    Open the team builder and select your game. Add Pokémon to your roster until the team is ready to share.
+  </Step>
+  <Step title="Copy the share link">
+    Use the **Share** or **Copy Link** action in the team builder toolbar. The current team state is encoded into the URL and copied to your clipboard.
+  </Step>
+  <Step title="Send the link">
+    Paste the URL into a chat, forum post, or anywhere else. Recipients can open it directly in their browser.
+  </Step>
+</Steps>
+
+<Tip>
+  The link always reflects the team at the moment you copy it. If you change the team afterwards, generate a new link to share the updated roster.
+</Tip>
+
+## Pasting a shared link
+
+If someone gives you a shared team link, you can load it by pasting the full URL into the browser address bar, or by using the **Import Team** option in the builder if one is available. The builder accepts:
+
+- A full URL with a `?team=` parameter
+- The raw Base64-URL token on its own
+- A JSON object representing the team payload directly
+
+## Privacy considerations
+
+<CardGroup cols={2}>
+  <Card title="Direct share links" icon="link">
+    A direct share link encodes only the team you chose to share. It is not associated with your account or username. Anyone with the link can view the team; it is not listed publicly anywhere unless you share it yourself.
+  </Card>
+  <Card title="Public profile teams" icon="id-card">
+    Teams shown on your public profile are visible to anyone who visits your profile URL. You control which team is featured and your profile is always publicly accessible by URL.
+  </Card>
+</CardGroup>
+
+<Info>
+  If you want to share a single team without exposing the rest of your roster, use a direct share link rather than pointing people to your public profile.
+</Info>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Public profile" icon="id-card" href="/profile/public-profile">
+    Feature a team on your public trainer profile for easy sharing.
+  </Card>
+  <Card title="Saved teams" icon="bookmark" href="/team-builder/saved-teams">
+    Save teams to your account so you can find and share them later.
+  </Card>
+</CardGroup>

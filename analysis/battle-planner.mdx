@@ -1,0 +1,84 @@
+---
+title: "Use the Slatedex Battle Planner to prepare for fights"
+description: "Model a real opponent team, compute a full matchup matrix, and get recommended Pokémon assignments before you walk into a boss fight."
+---
+
+The Battle Planner lets you pit your current roster against a specific opponent — whether that's a gym leader you're about to challenge, a custom rival team, or a friend's party — and get a scored breakdown of how each of your Pokémon fares against each of theirs. The result is a prioritized list of recommended assignments you can act on directly.
+
+## Setting up the opponent team
+
+You can populate the opponent team in two ways.
+
+<AccordionGroup>
+  <Accordion title="Preset — pick a gym leader, Elite Four member, or Champion">
+    Slatedex ships with curated boss rosters for supported games. Select the **Preset** tab and browse by stage: gyms are listed in order, followed by Elite Four members and the Champion. Each entry shows a sprite preview of the boss's party and the total Pokémon count.
+
+    A search field lets you filter by name if you know which boss you're preparing for. Preset boss data is baked in for Generation 1–9 games, with full rosters for supported titles and fallback placeholders for games still in development. When a game does not yet have curated presets, the planner automatically switches to Manual mode.
+  </Accordion>
+  <Accordion title="Manual — build a custom opponent team">
+    Switch to the **Manual** tab to assemble an opponent team yourself, up to six slots. Click any empty slot to open the Pokémon picker, then search by name or Pokédex number. The picker draws from the same pool as your selected game and version, so all available Pokémon are accessible.
+
+    You can optionally name the opponent (e.g., "Rival Blue", "Gym Leader Misty") and assign a story point to anchor the analysis in your playthrough's timeline.
+
+    Signed-in users can save custom opponent teams for reuse. Saved teams appear under the **Saved** tab.
+  </Accordion>
+</AccordionGroup>
+
+## Matchup matrix
+
+Once you run the analysis, Slatedex computes a **matchup matrix** — an N×M grid where rows are your team and columns are the opponent's team.
+
+Each cell contains a prediction label and a numeric score:
+
+| Prediction | Meaning |
+|------------|---------|
+| **Win** | Strong type and stat advantage |
+| **Lean win** | Modest advantage |
+| **Even** | No clear edge in either direction |
+| **Lean loss** | Modest disadvantage |
+| **Loss** | Clear type or stat disadvantage |
+
+Scores are derived from type effectiveness multipliers and base stat comparisons (Attack vs. Defense, Special Attack vs. Special Defense, Speed for turn-order context). Tap any cell to open a detail panel showing the exact reasons behind the prediction — for example, "Water-type resisted by Grass," or "Speed disadvantage — opponent moves first."
+
+## Recommended assignments
+
+The **Assignments** view (the default after analysis) translates the full matrix into a one-to-one pairing suggestion for each opponent slot. Slatedex picks the combination of assignments that maximizes your team's overall score across all matchups.
+
+An overall matchup summary bar shows a verdict ("Strong advantage", "Slight advantage", "Roughly even", etc.) and a signed total score so you can immediately gauge how confident you should feel about the upcoming fight.
+
+## Realism mode
+
+The planner supports two modes that control how strictly it respects your playthrough's current story point.
+
+<CardGroup cols={2}>
+  <Card title="Sandbox" icon="flask">
+    All evolution stages and forms are permitted regardless of story progression. Realism is scored as a penalty on the total — you can see how your final-form team would do, even if some members aren't fully evolved yet. This is the default.
+  </Card>
+  <Card title="Strict" icon="shield">
+    Your team is coerced to checkpoint-legal forms before the analysis runs. Pokémon that haven't been obtainable yet are excluded, and over-evolved forms are downgraded to the highest stage achievable at the current story point. Violations block the analysis.
+  </Card>
+</CardGroup>
+
+## Checkpoints
+
+A **checkpoint** anchors the planner to a specific moment in your run. You can set a checkpoint by:
+
+- Selecting a **Preset** boss — the checkpoint is inferred automatically from the boss's gym order or stage.
+- Picking a **Manual** story point from the selector: None, Gym 1–8, Elite Four, or Champion.
+
+In Strict mode, the checkpoint determines the maximum evolution stage your team members may be in (stage 1 at Gym 1, stage 2 through Gym 4, stage 3 from Gym 5 onward and through the Elite Four), as well as level caps and availability windows per version. Slatedex displays a preview of your team in their checkpoint-appropriate forms before you run the analysis, with color-coded indicators for upgraded, downgraded, and unavailable slots.
+
+<Note>
+Boss presets cover Generations 1–9. Full curated rosters (gym order, levels, and exact party) are currently available for Pokémon Ruby, Sapphire, and Emerald. Other games show a "coming soon" message and automatically switch to Manual mode so you can still model any opponent.
+</Note>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Type Coverage" href="/analysis/type-coverage" icon="shield-half">
+    See your team's defensive and offensive type spread before planning a specific battle.
+  </Card>
+  <Card title="AI Coach" href="/analysis/ai-coach" icon="sparkles">
+    Ask the AI Coach to suggest the best gameplan for your next major boss fight.
+  </Card>
+</CardGroup>

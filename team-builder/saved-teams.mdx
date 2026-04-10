@@ -1,0 +1,90 @@
+---
+title: "Save, reload, and manage Pokémon teams in Slatedex"
+description: "Save your roster to the cloud, rename and delete teams from the builder or the Teams page, and access your collection from any device."
+---
+
+Slatedex stores your saved teams in the cloud so they are available from any device and browser. You can save multiple teams per game, load any saved team back into the builder with one click, and rename or delete teams at any time.
+
+<Info>
+  Saving teams requires a Slatedex account. Guest sessions keep your active roster in browser storage but do not sync to the cloud. [Create an account](/creating-an-account) to enable cloud sync.
+</Info>
+
+## How to save a team
+
+Your current roster is available in the **Team Tools** panel inside the builder. Open it and follow these steps:
+
+<Steps>
+  <Step title="Add at least one Pokémon to your team">
+    The save button is disabled until your roster has at least one Pokémon. You do not need to fill all six slots before saving.
+  </Step>
+  <Step title="Enter a team name">
+    Type a name in the **Team name** field — up to 50 characters. Something descriptive like "Nuzlocke Hoenn run" or "Physical attackers" works well.
+  </Step>
+  <Step title="Choose a version scope (if applicable)">
+    If your game has multiple versions — for example, Sword and Shield — a version prompt appears after you submit the name. Select **Sword only**, **Shield only**, or **Both versions** to tag the team accordingly. Single-version games skip this step.
+  </Step>
+  <Step title="Click Save">
+    The team is created in the cloud and appears in your saved teams list immediately.
+  </Step>
+</Steps>
+
+<Note>
+  Teams can have empty slots. The slot counter on each saved team card (`x/6 Pokémon`) shows how many slots are filled, so you can tell at a glance which teams are complete.
+</Note>
+
+## Cloud sync
+
+Once saved, your teams are synced to your account and accessible from any device. Opening the builder on a different browser or device automatically loads your most recent team for that game.
+
+Your roster is also saved locally to browser storage as a backup while you work, so changes are not lost if connectivity drops. The cloud copy updates automatically about one second after each team change.
+
+## Viewing saved teams
+
+There are two ways to view your saved teams:
+
+**Inside the builder** — The **Team Tools** panel shows all teams saved for the currently selected game. Click the play icon next to any team to load it into the builder immediately.
+
+**Teams page** — Navigate to `/teams` to see all your saved teams organized by generation. Each team card shows:
+
+- The game and version the team was saved for
+- The save or update date
+- Sprites for all six slots (empty slots are shown as outlines)
+- The unique types represented across the whole team
+- An **Open Builder** button that navigates directly to the correct builder and loads that team
+
+<Tip>
+  The Teams page is sorted by generation with the most recent generation at the top. Use it as a quick overview of everything you have built across all games.
+</Tip>
+
+## Renaming a team
+
+In the **Team Tools** panel, click the pencil icon next to a team to enter rename mode. Type the new name and press <kbd>Enter</kbd> or click the checkmark to confirm. Press <kbd>Escape</kbd> or click the × icon to cancel without saving changes.
+
+## Overwriting a team
+
+If you have modified a loaded team and want to save your changes back to it, click the download icon next to the team in the **Team Tools** panel. A confirmation prompt appears before overwriting. This updates the team's Pokémon roster and the current version tag without changing the team name.
+
+## Deleting a team
+
+Click the trash icon next to a team to delete it. On the Teams page, you must click the trash icon a second time to confirm — a short countdown gives you a chance to cancel. In the Team Tools panel, deletion happens after a brief animation with no second confirmation, so take care.
+
+<Warning>
+  Deleting a team is permanent. There is no way to recover a deleted team after it is removed from the cloud.
+</Warning>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Type coverage" icon="shield-halved" href="/analysis/type-coverage">
+    Analyze defensive and offensive coverage for your saved team.
+  </Card>
+  <Card title="AI Coach" icon="brain" href="/analysis/ai-coach">
+    Ask the AI Coach for suggestions based on your current roster.
+  </Card>
+  <Card title="Team sharing" icon="share" href="/profile/team-sharing">
+    Share a link to your team with other trainers.
+  </Card>
+  <Card title="Create an account" icon="user-plus" href="/creating-an-account">
+    Sign up to enable cloud sync and saved teams.
+  </Card>
+</CardGroup>

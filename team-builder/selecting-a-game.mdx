@@ -1,0 +1,73 @@
+---
+title: "Choose your Pokémon game, region, and version in Slatedex"
+description: "Choose from all 9 generations — Red/Blue through Scarlet/Violet — and pick the exact version that matches your playthrough before building."
+---
+
+Every feature in Slatedex — version exclusives, regional Pokédex pools, type availability, and AI Coach suggestions — is tied to the game you select. Starting with the right title keeps all of that data accurate for the run you are actually playing.
+
+## Opening the Play page
+
+Navigate to `/play` to reach the game selector. The page lists every supported game, grouped by generation and region. A search bar at the top lets you filter by generation number, game title, or region name — type `"Sinnoh"` or `"gen4"` to jump straight to what you need.
+
+If you have visited the builder before, a **Recent** badge appears on the last game you opened, so you can pick up where you left off in one click.
+
+<Tip>
+  Press <kbd>/</kbd> anywhere on the Play page to focus the search bar without reaching for the mouse.
+</Tip>
+
+## Choosing a generation
+
+Slatedex covers all nine mainline generations:
+
+| Generation | Region | Games |
+|---|---|---|
+| Gen 1 | Kanto | Red, Blue, Yellow |
+| Gen 2 | Johto | Gold, Silver, Crystal |
+| Gen 3 | Hoenn / Kanto | Ruby, Sapphire, Emerald, FireRed, LeafGreen |
+| Gen 4 | Sinnoh / Johto | Diamond, Pearl, Platinum, HeartGold, SoulSilver |
+| Gen 5 | Unova | Black, White |
+| Gen 6 | Kalos / Hoenn | X, Y, Omega Ruby, Alpha Sapphire |
+| Gen 7 | Alola / Kanto | Sun, Moon, Ultra Sun, Ultra Moon; Let's Go Pikachu/Eevee |
+| Gen 8 | Galar | Sword, Shield |
+| Gen 9 | Paldea | Scarlet, Violet |
+
+Generations with more than one game — such as Gen 3 (Hoenn and Kanto remakes) — show individual cards for each title so you can select the exact one you want.
+
+## Selecting your version
+
+After you click a game, the builder loads and shows a **Version** selector in the Pokédex panel. Versions within a game (for example, Sword vs Shield) affect which Pokémon are available to you:
+
+- **Version-only mode** (the default): the Pokédex panel shows only the Pokémon obtainable in your chosen version, hiding exclusives from the other version.
+- **Show all mode**: version exclusives from both sides are included, useful when you are planning around trades.
+
+The version badge on each exclusive Pokémon's card shows which version it belongs to, so you always know what you are looking at even in "Show all" mode.
+
+<Note>
+  The version filter applies to the Pokédex panel. Your team slots are not affected — if you already have a version exclusive on your team and later switch the filter, it stays in your roster.
+</Note>
+
+## Regional vs national Pokédex mode
+
+Inside the builder you can also choose the **Dex Mode**:
+
+- **Regional**: shows only the Pokémon in that game's regional Pokédex — what you can encounter during the main story. This is the default.
+- **National**: shows all Pokémon available up to that generation, including those not in the regional dex.
+
+Regional mode is the right choice for a casual playthrough. Switch to National if you are planning around trades or transfers from other games.
+
+<Info>
+  Dex mode defaults to Regional, but you can change the default in **Builder Settings** so it persists across sessions.
+</Info>
+
+## What happens after you pick a game
+
+Clicking a game card takes you directly to the team builder at `/game/gen<N>`. The builder pre-loads the Pokédex pool for your game in the background. You can start adding Pokémon to your team immediately.
+
+<CardGroup cols={2}>
+  <Card title="Add Pokémon to your team" icon="plus" href="/team-builder/adding-pokemon">
+    Browse the Pokédex panel and fill your six slots.
+  </Card>
+  <Card title="Manage your roster" icon="list" href="/team-builder/managing-your-roster">
+    Reorder slots, remove members, and use builder settings.
+  </Card>
+</CardGroup>

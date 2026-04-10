@@ -1,0 +1,80 @@
+---
+title: "Find and add Pokémon to your team slots in Slatedex"
+description: "Use the Pokédex panel to search by name or type, apply version filters, and tap or drag Pokémon into your six team slots in Slatedex."
+---
+
+Once you have selected a game, the team builder shows two panels side by side: **Your Team** on the right and the **Pokédex** panel on the left. To fill your team, you browse the Pokédex panel and add Pokémon one at a time until all six slots are filled.
+
+## Browsing the Pokédex panel
+
+The Pokédex panel lists every Pokémon available for your selected game and version. It uses a virtualized list so even the full national dex scrolls smoothly on any device.
+
+### Searching by name
+
+Click the search input (or press <kbd>/</kbd> from anywhere in the builder) and start typing a Pokémon's name. Results update as you type. Press <kbd>Escape</kbd> to clear the search and return to the full list.
+
+Your recent searches are shown as chips below the input. Click any chip to reuse it, or click the **×** button to clear the history.
+
+### Filtering by type
+
+Open **Advanced filters** and select one or more types in the **Type Filter** section. The panel narrows the list to Pokémon that match all selected types — for example, selecting Water and Ice shows only dual Water/Ice Pokémon. Press <kbd>Escape</kbd> when the search input is not focused to clear all active type filters at once.
+
+### Switching game or version
+
+If your current generation has multiple games — for example, Gen 6 includes both X/Y and Omega Ruby/Alpha Sapphire — a **Game** row appears above the version selector. Click the game you want to switch Pokédex pools without leaving the builder.
+
+The **Version** row lets you toggle between the versions within the selected game (for example, Sword vs Shield). Use the **Version Only / Show All** toggle to control whether version exclusives from the other version are hidden or visible.
+
+<Tip>
+  Turn off **Version Only** if you plan to trade Pokémon between versions. The card for each exclusive shows which version it belongs to.
+</Tip>
+
+## Adding a Pokémon to your team
+
+<Steps>
+  <Step title="Find the Pokémon you want">
+    Use the search bar, type filter, or scroll to locate the Pokémon in the list.
+  </Step>
+  <Step title="Tap or click the card">
+    Tap anywhere on the card to add it to the next available empty slot. A snap animation confirms the placement.
+  </Step>
+  <Step title="Repeat until all six slots are filled">
+    The slot counter in the **Your Team** panel updates with each addition. Once all six slots are filled, tapping a card plays an error haptic and does nothing — remove a Pokémon first to make room.
+  </Step>
+</Steps>
+
+## Dragging Pokémon into a specific slot
+
+On desktop with a mouse, you can drag a card from the Pokédex panel and drop it directly onto a target slot in the **Your Team** panel. The slot highlights when you hover over it, and the Pokémon lands exactly where you drop it instead of filling the next available slot.
+
+<Note>
+  Drag-and-drop is enabled automatically on devices with a fine pointer (mouse or trackpad). You can override this in **Builder Settings** under **Drag Behavior** — set it to **Always** or **Off** regardless of device.
+</Note>
+
+## What appears on each Pokémon card
+
+Each card in the comfortable (default) layout displays:
+
+- **Sprite** — the official front sprite from PokeAPI
+- **Name** and **Pokédex number**
+- **Type badges** — one or two colored labels showing the Pokémon's type(s)
+- **HP, ATK, DEF stat bars** — proportional bars with numeric values so you can quickly compare candidates
+- **Exclusive badge** — shown when the Pokémon is exclusive to a specific version
+
+Hover over a card on desktop (or long-press on mobile) for a quick-peek popover that shows all six base stats — HP, ATK, DEF, SPA, SPD, SPE — along with the base stat total (BST) and any special classifications like Legendary, Mythical, or Starter.
+
+## Compact vs comfortable card density
+
+The builder offers two card layouts, configurable in **Builder Settings**:
+
+- **Comfortable** (default): full card with sprite, type badges, and three stat bars — best for comparing candidates at a glance.
+- **Compact**: a condensed one-row layout showing only the sprite, name, Pokédex number, and type badges — best when you want to scroll through a large pool quickly. At wide screen widths, compact mode shows three columns instead of two.
+
+<CardGroup cols={2}>
+  <Card title="Manage your roster" icon="list" href="/team-builder/managing-your-roster">
+    Reorder, remove, and lock team slots after you have added Pokémon.
+  </Card>
+  <Card title="Save your team" icon="bookmark" href="/team-builder/saved-teams">
+    Save your current roster to the cloud and access it from any device.
+  </Card>
+</CardGroup>

@@ -1,0 +1,110 @@
+---
+title: "Reorder, lock, and manage your Pokémon team roster"
+description: "Lock slots, drag to reorder, remove Pokémon with undo, and fine-tune the builder with settings for motion, drag behavior, version colors, and haptics."
+---
+
+The **Your Team** panel holds your six-slot roster. Each slot can contain one Pokémon, and the panel gives you tools to rearrange, protect, and clear your team as you iterate on your build. Full type coverage analysis unlocks once all six slots are filled.
+
+## The six-slot structure
+
+Your team always has exactly six slots, numbered 1–6. Empty slots show a Pokémon-ball placeholder and a hint telling you which slot will be filled next. The slot counter in the panel header tracks how many slots are currently filled (`0/6` through `6/6`).
+
+<Info>
+  Type coverage, offensive coverage, and team recommendations all update live as you add or remove Pokémon — you do not need to fill all six slots before analysis begins.
+</Info>
+
+## Locking slots
+
+Each slot has a lock icon in the upper-left corner. Click it to lock that slot:
+
+- A locked slot cannot be removed, replaced by drag-and-drop, or cleared by the **Clear Team** action.
+- The lock icon turns blue when active.
+- Smart Picks recommendations will not suggest replacing a locked slot.
+
+Lock a slot when you have decided on a Pokémon and want to protect it while you experiment with the remaining positions.
+
+## Reordering with drag-and-drop
+
+On desktop, you can drag a Pokémon within the **Your Team** panel to swap it with another slot:
+
+1. Click and hold on the Pokémon card inside a slot until it lifts.
+2. Drag it over another slot — the target slot highlights to confirm the drop zone.
+3. Release to swap the two Pokémon.
+
+Swapping respects locks: you cannot drag a Pokémon out of a locked slot or drop onto one.
+
+<Note>
+  Drag-and-drop in the team panel requires a desktop-width screen (1024 px or wider) and a fine pointer device. On mobile you reorder by removing and re-adding Pokémon in the desired order.
+</Note>
+
+## Removing a Pokémon
+
+Click the **×** button in the upper-right corner of any filled, unlocked slot to remove that Pokémon. A toast notification appears at the bottom of the screen confirming the removal, and an **Undo** button in that toast lets you restore the Pokémon to the same slot within a few seconds.
+
+You can also undo and redo any team change using keyboard shortcuts:
+
+| Action | Shortcut |
+|---|---|
+| Undo | <kbd>Ctrl</kbd>+<kbd>Z</kbd> or <kbd>Cmd</kbd>+<kbd>Z</kbd> |
+| Redo | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> |
+
+The builder keeps up to 40 steps of history per session.
+
+## Clearing the team
+
+Click **Clear Team** in the **Team Tools** menu or run the action through the command palette to remove all unlocked Pokémon at once. A confirmation dialog appears before anything is deleted. Locked slots are skipped and stay in place.
+
+<Warning>
+  Clearing the team cannot be undone through the undo stack, but the removal toast with an **Undo** button still appears for a few seconds after the action.
+</Warning>
+
+## Command palette
+
+Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (or <kbd>Cmd</kbd>+<kbd>K</kbd> on Mac) to open the command palette. From here you can:
+
+- Search for any Pokémon by name or Pokédex number and add it directly to your team
+- Run quick actions: **Search Pokémon**, **Toggle AI Coach**, **Open Team Tools**, and **Clear Team**
+- Navigate results with <kbd>↑</kbd> / <kbd>↓</kbd> and confirm with <kbd>Enter</kbd>
+
+The command palette is the fastest way to add a specific Pokémon when you already know its name.
+
+## Builder settings
+
+Open **Builder Settings** from the right-hand panel to adjust how the builder behaves. Settings persist across sessions via localStorage.
+
+<AccordionGroup>
+  <Accordion title="Default Dex">
+    Controls whether the Pokédex panel opens in **Regional** or **National** mode when you enter the builder. Regional shows only what is catchable in the main story; National shows all Pokémon up to that generation.
+  </Accordion>
+  <Accordion title="Default Version Filter">
+    When **On** (default), the version filter starts enabled so the Pokédex panel shows only Pokémon from your selected version. Turn it **Off** to default to showing all versions.
+  </Accordion>
+  <Accordion title="Card Density">
+    Switch between **Comfortable** (full card with stat bars) and **Compact** (condensed one-row layout) for the Pokédex panel. See [adding Pokémon](/team-builder/adding-pokemon) for a detailed comparison.
+  </Accordion>
+  <Accordion title="Drag Behavior">
+    - **Auto** (default): drag-and-drop is enabled on desktop with a fine pointer and disabled otherwise.
+    - **Always**: force drag on regardless of device.
+    - **Off**: disable drag entirely and rely on tap-to-add only.
+  </Accordion>
+  <Accordion title="Reduced Motion">
+    When enabled, slot snap animations, card lift effects, and other transitions are toned down. This also sets `data-motion="reduced"` on the document root, which some assistive tools and operating system settings already control automatically.
+  </Accordion>
+  <Accordion title="Version Colors">
+    Tints the builder UI with the accent color of the selected game version (for example, a red tint for Pokémon Red). Disable it for a neutral look.
+  </Accordion>
+  <Accordion title="Mobile Haptics">
+    When enabled, the app vibrates briefly on key actions — adding a Pokémon, locking a slot, clearing the team — on supported mobile devices.
+  </Accordion>
+</AccordionGroup>
+
+Click **Reset** in the Builder Settings header to restore all settings to their defaults.
+
+<CardGroup cols={2}>
+  <Card title="Add Pokémon to your team" icon="plus" href="/team-builder/adding-pokemon">
+    Learn how to search and add Pokémon to the Pokédex panel.
+  </Card>
+  <Card title="Save your team" icon="bookmark" href="/team-builder/saved-teams">
+    Save your roster to the cloud and access it from any device.
+  </Card>
+</CardGroup>

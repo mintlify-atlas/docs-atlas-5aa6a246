@@ -1,0 +1,65 @@
+---
+title: "Defensive and offensive type coverage analysis in Slatedex"
+description: "Understand your team's defensive weaknesses and offensive STAB coverage across all 18 types, automatically scoped to your selected generation."
+---
+
+The Type Coverage panel gives you a complete picture of how your team holds up across every type in the game. As you build your roster, Slatedex calculates two complementary views — defensive and offensive — and surfaces gaps you may want to address before heading into a tough battle.
+
+## Defensive coverage
+
+Defensive coverage answers the question: which attacking types threaten your team, and which ones does your team absorb well?
+
+Slatedex calls `getTeamDefensiveCoverage` once per team change. For each attacking type, it walks every member of your team and multiplies out effectiveness values following the standard type chart: immunities collapse the multiplier to 0, weaknesses double it, and resistances halve it. A Pokémon is counted as **weak** when the final multiplier exceeds 1× and **resistant** when it falls below 1×. Neutrals are excluded.
+
+The results are presented in two views you can toggle between:
+
+- **Simple** — a quick summary highlighting the types that put your team under the most defensive strain ("Needs attention") alongside the types your team walls cleanly ("Safest into"). 4× quad-weakness alerts appear here when any team member takes double-super-effective hits from a type.
+- **Advanced** — a full bucket breakdown (4× risks, 2× exposure, net-positive types, and even/neutral) plus a detail card showing exactly which team members are weak or resistant to whichever type you select.
+
+The header stats bar shows **Exposed** (type count where weaknesses outnumber resistances) and **Safe** (type count where resistances outnumber weaknesses) at a glance.
+
+## Offensive coverage
+
+Offensive coverage answers the question: which types can your team hit super-effectively using STAB moves?
+
+`getTeamOffensiveCoverage` cross-references each defending type against the STAB types of every team member. A Pokémon contributes a "hitter" entry for a defending type when at least one of its own types is super-effective against that defender. This is strictly STAB-based — coverage moves outside a Pokémon's typing are not counted.
+
+Coverage is bucketed into four groups:
+
+| Bucket | Meaning |
+|--------|---------|
+| **No answer** | Zero team members have a STAB answer against this type |
+| **One answer** | Only one team member covers it — a single knock-out removes your only answer |
+| **Reliable** | Two team members provide coverage |
+| **Strong pressure** | Three or more team members can hit this type super-effectively |
+
+Clicking any type chip in the advanced view opens a sprite strip showing which team members are your best STAB answers for that type.
+
+## Locked types
+
+When you select a game, Slatedex scopes the type chart to that generation. Types introduced after the selected generation are shown with a **Locked** indicator and excluded from all coverage calculations.
+
+For example: the Fairy type does not exist in Generations 1–5. If you are building a team for Pokémon FireRed or HeartGold, Fairy will appear as locked and will not affect your defensive or offensive totals. The locked count is surfaced in the header stat bar so you know how many types are excluded.
+
+## Team recommendations
+
+Below the coverage panels, the **Smart Picks** section translates your exposed types into concrete suggestions. Slatedex identifies the types your team is most vulnerable to, then scores every eligible Pokémon in the current dex by how well it patches those gaps — factoring in resistances for defense and STAB for offense. Each suggestion card shows a fit score, a brief explanation, which exposed types the Pokémon covers, and any new weaknesses it would introduce.
+
+You can filter suggestions by battle role (Bulky, Fast, Physical, Special) and toggle whether to include legendary or mythical Pokémon, starter evolution lines, and postgame-only catches.
+
+<Note>
+Coverage updates immediately as you add or remove Pokémon from your roster — you do not need to refresh or re-run anything. Every change to the team triggers a recalculation of both the defensive and offensive maps.
+</Note>
+
+## Related tools
+
+If you want to model a specific opponent rather than reviewing your whole team's spread, the Battle Planner goes deeper:
+
+<CardGroup cols={2}>
+  <Card title="Battle Planner" href="/analysis/battle-planner" icon="swords">
+    Model a specific opponent team and get per-slot matchup scores and recommended assignments.
+  </Card>
+  <Card title="AI Coach" href="/analysis/ai-coach" icon="brain">
+    Ask the AI Coach to identify your team's biggest vulnerabilities and suggest concrete fixes.
+  </Card>
+</CardGroup>

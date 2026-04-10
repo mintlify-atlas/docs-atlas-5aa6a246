@@ -1,0 +1,94 @@
+---
+title: "Slatedex architecture: frontend, API, and PokeProxy"
+description: "Learn how Slatedex's three services — frontend, backend API, and PokeProxy — fit together so you can plan your self-hosted deployment."
+---
+
+Slatedex is composed of three independently deployable services. The frontend is a React SPA, the backend is a Hono API server backed by PostgreSQL, and PokeProxy is a Go caching layer that sits in front of PokeAPI. Understanding how these services interact is the first step before you deploy.
+
+## Services at a glance
+
+| Service | Language / runtime | Default port | Role |
+|---|---|---|---|
+| **Frontend** | React + TanStack Router, Vite | 3000 | User interface — served as a static SPA |
+| **Backend API** | TypeScript / Hono, Bun or Cloudflare Workers | 3001 | REST API — teams, auth, AI Coach, profiles |
+| **PokeProxy** | Go | 8080 | Caching proxy in front of PokeAPI |
+
+## Frontend
+
+The frontend is built with [React 19](https://react.dev), [TanStack Router](https://tanstack.com/router), and [TanStack Start](https://tanstack.com/start), and bundled by Vite. It compiles to a static site (`dist/client/`) plus optional server-side rendering assets.
+
+In production the recommended host is **Vercel** — `vercel.json` is included in the `frontend/` directory and configures the build command, output directory, and rewrite rules automatically. You can also serve the compiled output from any static host (Cloudflare Pages, Nginx, S3 + CloudFront, etc.).
+
+The frontend calls the backend API at the URL set in `NEXT_PUBLIC_API_URL`. It does not communicate with PokeProxy directly — all Pokémon species lookups go through the backend API.
+
+## Backend API
+
+The backend is a [Hono](https://hono.dev) application written in TypeScript. It handles:
+
+- **Authentication** — session-based auth via [Better Auth](https://better-auth.com)
+- **Team management** — CRUD for saved teams and opponent teams
+- **AI Coach** — streaming chat completions via the OpenAI API
+- **Pokémon data** — forwards requests to PokeProxy and merges them with local game data
+- **Profiles** — public user profiles and username management
+
+The backend exposes a health-check endpoint at `GET /healthz`.
+
+### Runtime options
+
+| Option | When to use |
+|---|---|
+| **Bun (recommended for self-hosting)** | Long-lived server process on Railway, Fly.io, a VPS, or any container host |
+| **Cloudflare Workers** | Edge deployment via Wrangler; requires a [Prisma Accelerate](https://www.prisma.io/accelerate) connection URL because Workers cannot hold a direct TCP connection |
+
+When running on Bun, the server listens on the port specified by the `PORT` environment variable (default `3001`). Database access uses Prisma with a direct PostgreSQL connection.
+
+## PokeProxy
+
+PokeProxy is a small Go HTTP service that proxies requests to [PokeAPI](https://pokeapi.co) and caches responses in Redis. It exposes four endpoints:
+
+| Endpoint | Description |
+|---|---|
+| `GET /pokemon` | Full Pokémon list (up to 1302 entries) |
+| `GET /pokemon/{name}` | Single Pokémon species data |
+| `POST /pokemon/batch` | Up to six Pokémon in a single request, fetched concurrently |
+| `GET /type/{name}` | Type data (damage relations, etc.) |
+
+On startup PokeProxy warms the Redis cache by pre-fetching all 18 Pokémon types and a set of popular Pokémon in parallel. Individual Pokémon responses are cached for 24 hours; the full Pokémon list is cached for 7 days.
+
+The backend reaches PokeProxy at the URL set in `POKEPROXY_URL` (default `http://localhost:8080`). If you do not run PokeProxy, Pokémon lookups will fail — it is a required dependency for the backend.
+
+PokeProxy requires **Redis** for its cache layer. Set `REDIS_URL` to a Redis connection string (e.g. `redis://localhost:6379` or a managed Redis URL).
+
+## Data flow
+
+```
+Browser
+  │
+  ▼
+Frontend (React SPA)
+  │  HTTPS – NEXT_PUBLIC_API_URL
+  ▼
+Backend API (Hono)
+  ├── PostgreSQL   ◄── teams, users, sessions, AI history
+  ├── OpenAI API  ◄── AI Coach chat completions
+  └── PokeProxy
+        │  POKEPROXY_URL
+        ▼
+      Redis cache
+        │  cache miss
+        ▼
+      PokeAPI (pokeapi.co)
+```
+
+## Database
+
+Slatedex uses **PostgreSQL** as its only persistent store. The schema is managed by Prisma and covers users, sessions, teams, opponent teams, profiles, and AI conversation history. Run `bunx prisma migrate deploy` to apply migrations against a new database.
+
+<CardGroup cols={2}>
+  <Card title="Deploy Slatedex" icon="rocket" href="/self-hosting/deployment">
+    Step-by-step instructions for standing up all three services.
+  </Card>
+  <Card title="Configuration reference" icon="sliders" href="/self-hosting/configuration">
+    All environment variables you need to set for each service.
+  </Card>
+</CardGroup>

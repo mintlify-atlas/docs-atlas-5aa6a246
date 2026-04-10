@@ -1,97 +1,66 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Slatedex: Pokémon team builder for every generation"
+description: "Slatedex lets you plan and analyze a Pokémon team for any mainline game from Gen 1 to Gen 9, with type coverage, Battle Planner, and AI coaching."
 ---
 
-## Setting up
+Slatedex is a full-featured Pokémon team builder that covers every mainline game from Generation 1 through 9. Whether you're planning a first playthrough of Red and Blue or optimizing a competitive team for Scarlet and Violet, Slatedex gives you the tools to build, analyze, and share your lineup — all in one place.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Build your first team in under five minutes with this step-by-step guide.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Create an account" icon="user-plus" href="/creating-an-account">
+    Sign up to save teams to the cloud, share your profile, and unlock the AI Coach.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Team builder" icon="chess-board" href="/team-builder/selecting-a-game">
+    Select your game, browse the Pokédex, and assemble a six-slot team with drag-and-drop.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Analysis tools" icon="chart-bar" href="/analysis/type-coverage">
+    Check type coverage, simulate battle matchups, and chat with the AI Coach.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What you can do with Slatedex
 
-Everything you need to create world-class documentation.
+Slatedex combines a full Pokédex browser, a team editor, and several analytical tools in one focused app.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={2}>
+  <Card title="Type coverage" icon="shield-halved" href="/analysis/type-coverage">
+    See which attacking types threaten your team and which ones you cover offensively.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Battle Planner" icon="swords" href="/analysis/battle-planner">
+    Match your team against gym leaders, the Elite Four, or a custom opponent and see predicted outcomes.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="AI Coach" icon="brain" href="/analysis/ai-coach">
+    Ask the AI Coach questions about your team composition and get targeted improvement suggestions.
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Saved teams" icon="bookmark" href="/team-builder/saved-teams">
+    Save up to many teams per game, organized by generation, and access them from any device.
   </Card>
-</Columns>
+  <Card title="Public profile" icon="id-card" href="/profile/public-profile">
+    Share your profile and favourite teams with other trainers.
+  </Card>
+  <Card title="Self-hosting" icon="server" href="/self-hosting/architecture">
+    Run Slatedex on your own infrastructure using the open-source stack.
+  </Card>
+</CardGroup>
 
-## Need inspiration?
+## Supported games
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+Slatedex supports every mainline Pokémon game across nine generations:
+
+| Generation | Games |
+|---|---|
+| Gen 1 | Red, Blue, Yellow |
+| Gen 2 | Gold, Silver, Crystal |
+| Gen 3 | Ruby, Sapphire, Emerald, FireRed, LeafGreen |
+| Gen 4 | Diamond, Pearl, Platinum, HeartGold, SoulSilver |
+| Gen 5 | Black, White |
+| Gen 6 | X, Y, Omega Ruby, Alpha Sapphire |
+| Gen 7 | Sun, Moon, Ultra Sun, Ultra Moon, Let's Go Pikachu/Eevee |
+| Gen 8 | Sword, Shield |
+| Gen 9 | Scarlet, Violet |
+
+<Note>
+  Version exclusives, regional Pokédexes, and game-specific type availability are all taken into account when you build a team. Select your specific version to see accurate availability data.
+</Note>

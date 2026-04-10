@@ -1,80 +1,63 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quickstart: build your first Pokémon team in Slatedex"
+description: "Build your first Pokémon team in minutes — select a game, add Pokémon to your six team slots, check type coverage, and save your lineup to the cloud."
 ---
 
-## Get started in three steps
+This quickstart walks you through building your first Pokémon team from scratch using Slatedex. You'll open the Play page, pick a game, fill your team slots, and review type coverage. Saving your team to the cloud takes one extra step — creating a free account.
 
-Get your documentation site running locally and make your first customization.
+<Note>
+  You can browse Pokémon and assemble a team without an account. An account is only required to save teams to the cloud. See [Create a Slatedex account](/creating-an-account) for details.
+</Note>
 
-### Step 1: Set up your local environment
+<Steps>
+  <Step title="Open Slatedex in your browser">
+    Slatedex is a web app — there is nothing to install. Navigate to the Slatedex URL in any modern browser. The home page loads with a brief overview of the builder's features.
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Select a game on the Play page">
+    Click **Play** in the navigation to open the game selector. Games are grouped by generation (Gen I through Gen IX) and region (Kanto, Johto, Hoenn, and so on). Each card shows the game's region, title, version pills (for example **Red** and **Blue**), and starter Pokémon sprites.
 
-### Step 2: Deploy your changes
+    Use the **Search Games** field at the top to filter by generation number, game title, or region name. Click the card for your chosen game to open the team builder for that generation.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    <Tip>
+      Slatedex remembers your last visited game. The card is marked **Recent** the next time you open the Play page, so you can pick up where you left off.
+    </Tip>
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="Browse Pokémon and add them to your team">
+    The team builder opens with the full Pokédex for your selected game on the left and six empty team slots on the right. Scroll or search the Pokédex to find Pokémon available in your version, then click a Pokémon to add it to the next open slot.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    You can also drag a Pokémon card directly onto a specific slot to place it there. Each slot shows the Pokémon's sprite, name, and primary type badge once filled.
 
-### Step 3: Go live
+    See [Adding Pokémon](/team-builder/adding-pokemon) for a full walkthrough of the dex browser, version filters, and drag-and-drop controls.
+  </Step>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+  <Step title="Check your team's type coverage">
+    As you add Pokémon, the **Type Coverage** panel updates automatically. It shows which attacking types your team covers offensively and which types threaten you defensively, highlighting gaps and overlaps across all 18 types.
+
+    Review the coverage summary to spot any weaknesses before finalising your roster. See [Type coverage](/analysis/type-coverage) for a detailed explanation of how coverage is calculated.
+  </Step>
+
+  <Step title="Save your team">
+    When you are happy with your lineup, click **Save team**. If you are not signed in, Slatedex prompts you to create an account or log in first. Once authenticated, the team is saved to your account and accessible from any device.
+
+    See [Saved teams](/team-builder/saved-teams) to learn how to name, organise, and load your saved lineups.
+  </Step>
+</Steps>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Create an account" icon="user-plus" href="/creating-an-account">
+    Sign up to save teams to the cloud and unlock the AI Coach and public profile.
+  </Card>
+  <Card title="Managing your roster" icon="list" href="/team-builder/managing-your-roster">
+    Reorder, swap, and lock Pokémon slots as your team evolves.
+  </Card>
+  <Card title="Type coverage" icon="shield-halved" href="/analysis/type-coverage">
+    Understand the full type coverage analysis in depth.
+  </Card>
+  <Card title="AI Coach" icon="brain" href="/analysis/ai-coach">
+    Get targeted suggestions for improving your team composition.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
